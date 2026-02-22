@@ -1,0 +1,18 @@
+groups:
+- name: node_alerts
+  rules:
+  - alert: HighCPUUsage
+    expr: 100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 90
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      description: "CPU usage above 90%"
+
+  - alert: NginxDown
+    expr: up{job="node"} == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      description: "NGINX might be down"
